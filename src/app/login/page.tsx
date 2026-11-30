@@ -11,6 +11,7 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,9 +34,40 @@ export default function LoginPage() {
       return;
     }
 
+    // An account with two-step verification set up (fleetly#35) signs in
+    // at aal1; the code moves the session to aal2, which the API checks.
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+      const { data: factors } = await supabase.auth.mfa.listFactors();
+      const factor = factors?.totp.find((f) => f.status === "verified");
+      if (factor) {
+        setMfaFactorId(factor.id);
+        setStatus("idle");
+        return;
+      }
+    }
+    goOn();
+  }
+
+  function goOn() {
     const next = searchParams.get("next");
     router.push(next && next.startsWith("/") ? next : "/");
     router.refresh();
+  }
+
+  async function handleCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!mfaFactorId) return;
+    setStatus("loading");
+    setErrorMessage(null);
+    const code = String(new FormData(event.currentTarget).get("code") ?? "").trim();
+    const { error } = await createClient().auth.mfa.challengeAndVerify({ factorId: mfaFactorId, code });
+    if (error) {
+      setStatus("error");
+      setErrorMessage("That code did not work. Try the newest code from your app.");
+      return;
+    }
+    goOn();
   }
 
   return (
@@ -84,6 +116,33 @@ export default function LoginPage() {
           <span className="font-display text-2xl font-bold tracking-tight text-ink">Fleetly</span>
         </div>
 
+        {mfaFactorId ? (
+          <form onSubmit={handleCode} className="rounded-3xl border border-line bg-paper p-8 shadow-lg" noValidate>
+            <h1 className="mb-1 font-display text-xl font-semibold text-ink">Enter your code</h1>
+            <p className="mb-6 text-sm text-ink-3">From the authenticator app on your phone.</p>
+            <input
+              name="code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              autoFocus
+              aria-label="6-digit code"
+              className="mb-4 w-full rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-center text-lg tabular-nums tracking-widest text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            />
+            {errorMessage && (
+              <p role="alert" className="mb-4 text-sm text-bad">
+                {errorMessage}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="w-full rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink disabled:opacity-60"
+            >
+              {status === "loading" ? "Checking…" : "Continue"}
+            </button>
+          </form>
+        ) : (
         <form
           onSubmit={handleSubmit}
           className="rounded-3xl border border-line bg-paper p-8 shadow-lg"
@@ -167,6 +226,7 @@ export default function LoginPage() {
             )}
           </button>
         </form>
+        )}
       </div>
     </main>
   );

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { StaffMe } from "@/lib/types";
 
@@ -57,6 +58,17 @@ export async function apiFetch<T>(
       body && typeof body === "object" && "message" in body
         ? (body as { message: unknown }).message
         : undefined;
+    // fleetly#35: a general admin whose session has no second factor yet.
+    // Send them where they can set it up or enter their code.
+    if (
+      res.status === 401 &&
+      body &&
+      typeof body === "object" &&
+      "reason" in body &&
+      (body as { reason: unknown }).reason === "mfa_required"
+    ) {
+      redirect("/account/security");
+    }
     const message = Array.isArray(rawMessage)
       ? rawMessage.join(" ")
       : rawMessage

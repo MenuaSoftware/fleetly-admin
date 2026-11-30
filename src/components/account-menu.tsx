@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -91,6 +93,15 @@ export function AccountMenu({
             </span>
           </span>
         </DropdownMenuLabel>
+
+        <DropdownMenuSeparator />
+
+        <DropdownMenuItem asChild>
+          <Link href="/account/security">
+            <ShieldCheck />
+            Two-step verification
+          </Link>
+        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
 
