@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TransferVehicle } from "@/components/transfer-vehicle";
 import Link from "next/link";
 import { FileText, Gauge, QrCode, Route as RouteIcon, TriangleAlert } from "lucide-react";
 import { apiFetch, ApiError, getMe } from "@/lib/api";
@@ -98,7 +99,14 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
             </StatusPill>
           ) : undefined
         }
-        actions={<VehicleStatusToggle vehicleId={vehicle.id} status={vehicle.status} />}
+        actions={
+          <>
+            <VehicleStatusToggle vehicleId={vehicle.id} status={vehicle.status} />
+            {isGeneralAdmin && (
+              <TransferVehicle vehicleId={vehicle.id} currentSubcoId={vehicle.subcoId} subcontractors={subcontractors} />
+            )}
+          </>
+        }
       />
 
       <DetailStats
