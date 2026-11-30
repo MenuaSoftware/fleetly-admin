@@ -62,7 +62,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
   const [trips, documents, incidents, subcontractors] = await Promise.all([
     apiFetch<TripSummary[]>(`/trips?driverId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DocumentSummary[]>(`/documents?driverId=${encodeURIComponent(id)}`).catch(() => []),
-    apiFetch<IncidentSummary[]>("/incidents").catch(() => []),
+    apiFetch<IncidentSummary[]>(`/incidents?driverId=${encodeURIComponent(id)}`).catch(() => []),
     isGeneralAdmin
       ? apiFetch<SubcontractorSummary[]>("/subcontractors").catch(() => [])
       : Promise.resolve([]),

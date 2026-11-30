@@ -60,6 +60,14 @@ export interface TripSummary {
   closureReasonCode: string | null;
 }
 
+/** GET /trips/stats?by=vehicle|driver (fleetly#30): totals computed by the API. */
+export interface TripStats {
+  id: string;
+  trips: number;
+  km: number;
+  lastStartedAt: string;
+}
+
 export interface TripConfirmationSummary {
   phase: "opening" | "closing";
   clientTime: string;
