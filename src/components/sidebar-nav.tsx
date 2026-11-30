@@ -13,6 +13,7 @@ import {
   Route,
   Smartphone,
   TriangleAlert,
+  ScanBarcode,
   Truck,
   UserCog,
   Users,
@@ -37,6 +38,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/drivers", label: "Drivers", icon: Users },
   { href: "/vehicles", label: "Vehicles", icon: Truck },
+  { href: "/scanners", label: "Scanners", icon: ScanBarcode },
   { href: "/documents", label: "Documents", icon: FileText },
   { href: "/devices", label: "Devices", icon: Smartphone },
 ];

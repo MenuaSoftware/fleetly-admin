@@ -36,6 +36,13 @@ export interface VehicleSummary {
   subcoId: string;
 }
 
+export interface ScannerSummary {
+  id: string;
+  label: string;
+  status: "active" | "retired";
+  subcoId: string;
+}
+
 export interface PendingDeviceSummary {
   id: string;
   driverId: string;
@@ -58,6 +65,9 @@ export interface TripSummary {
   startedAt: string;
   endedAt: string | null;
   closureReasonCode: string | null;
+  /** Present once the API has scanners (fleetly#17); null when none was taken. */
+  scannerId?: string | null;
+  scannerLabel?: string | null;
 }
 
 export interface TripConfirmationSummary {
