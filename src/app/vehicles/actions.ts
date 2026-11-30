@@ -51,3 +51,54 @@ export async function setVehicleStatusAction(
   revalidatePath("/vehicles");
   return {};
 }
+
+export interface ReportDamageInput {
+  view: "front" | "left" | "right" | "rear";
+  positionX: number;
+  positionY: number;
+  note?: string;
+  /** Made once in the browser per report and reused on retry, so a double click never files it twice. */
+  idempotencyKey: string;
+}
+
+/** POST /vehicles/:id/damage as a dispatcher (fleetly#27), e.g. after an inspection at the depot. */
+export async function reportDamageAction(
+  vehicleId: string,
+  input: ReportDamageInput,
+): Promise<{ damageId?: string; error?: string }> {
+  try {
+    const damage = await apiFetch<{ id: string }>(`/vehicles/${vehicleId}/damage`, {
+      method: "POST",
+      body: { ...input, note: input.note?.trim() || undefined },
+    });
+    return { damageId: damage.id };
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not report this damage." };
+  }
+}
+
+export async function createDamagePhotoIntentAction(
+  vehicleId: string,
+  damageId: string,
+  input: { mimeType: string; byteSize: number; checksum: string; originalFilename: string; capturedAt: string },
+): Promise<{ intent?: { photoId: string; uploadUrl: string }; error?: string }> {
+  try {
+    const intent = await apiFetch<{ photoId: string; uploadUrl: string }>(
+      `/vehicles/${vehicleId}/damage/${damageId}/photos`,
+      { method: "POST", body: input },
+    );
+    return { intent };
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not prepare the photo upload." };
+  }
+}
+
+export async function confirmDamagePhotoAction(vehicleId: string, damageId: string, photoId: string): Promise<{ error?: string }> {
+  try {
+    await apiFetch(`/vehicles/${vehicleId}/damage/${damageId}/photos/${photoId}/confirm`, { method: "POST" });
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not confirm the photo." };
+  }
+  revalidatePath(`/vehicles/${vehicleId}`);
+  return {};
+}
