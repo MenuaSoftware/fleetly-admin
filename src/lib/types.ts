@@ -103,6 +103,26 @@ export interface DamageSummary {
   reportedAt: string;
 }
 
+/** GET /damage and /damage/:id: the inbox row, everything a decision needs (fleetly#25). */
+export interface DamageInboxItem {
+  id: string;
+  vehicleId: string;
+  vehiclePlate: string | null;
+  tripId: string | null;
+  status: "reported" | "accepted" | "dismissed" | "repaired";
+  view: string;
+  positionX: number;
+  positionY: number;
+  reportedPhase: string | null;
+  reportedAt: string;
+  reportedByRole: string;
+  reporterName: string | null;
+  reporterSubcoName: string | null;
+  note: string | null;
+  confirmedPhotoCount: number;
+  canManage: boolean;
+}
+
 export interface TripShareSummary {
   id: string;
   subcoId: string;
