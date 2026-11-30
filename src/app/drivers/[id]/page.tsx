@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { EraseDriver } from "@/components/erase-driver";
 import Link from "next/link";
 import {
   FileText,
@@ -98,6 +99,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
         actions={
           <>
             <DriverStatusToggle driverId={driver.id} status={driver.status} />
+            {isGeneralAdmin && <EraseDriver driverId={driver.id} name={name} />}
             {driver.approvedDeviceId ? (
               <RevokeDeviceButton deviceId={driver.approvedDeviceId} />
             ) : (
