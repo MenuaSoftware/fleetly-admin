@@ -1,4 +1,5 @@
 import { Camera, CheckCircle2, Clock, Gauge, TriangleAlert, Truck } from "lucide-react";
+import { AuditHistory } from "@/components/audit-history";
 import { apiFetch } from "@/lib/api";
 import { SubcontractorSummary, TripDetail } from "@/lib/types";
 import { DamageList } from "@/components/damage-list";
@@ -200,6 +201,8 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
         {trip.state !== "active" && <TripAmendmentManager trip={trip} />}
 
         {trip.state === "active" && <ForceCloseTripForm tripId={trip.id} />}
+
+        <AuditHistory entityType="trip" entityId={trip.id} />
       </div>
     </PageShell>
   );

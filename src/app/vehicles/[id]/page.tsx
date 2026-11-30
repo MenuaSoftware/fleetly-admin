@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AuditHistory } from "@/components/audit-history";
 import Link from "next/link";
 import { FileText, Gauge, QrCode, Route as RouteIcon, TriangleAlert } from "lucide-react";
 import { apiFetch, ApiError, getMe } from "@/lib/api";
@@ -209,6 +210,8 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
             <IncidentTimeline incidents={itsIncidents} />
           )}
         </SectionCard>
+
+        <AuditHistory entityType="vehicle" entityId={vehicle.id} />
       </div>
     </PageShell>
   );
