@@ -102,3 +102,15 @@ export async function confirmDamagePhotoAction(vehicleId: string, damageId: stri
   revalidatePath(`/vehicles/${vehicleId}`);
   return {};
 }
+
+/** POST /vehicles/:id/transfer (fleetly#28), general admin only. */
+export async function transferVehicleAction(vehicleId: string, toSubcoId: string): Promise<{ error?: string }> {
+  try {
+    await apiFetch(`/vehicles/${vehicleId}/transfer`, { method: "POST", body: { toSubcoId } });
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not transfer the vehicle." };
+  }
+  revalidatePath(`/vehicles/${vehicleId}`);
+  revalidatePath("/vehicles");
+  return {};
+}
