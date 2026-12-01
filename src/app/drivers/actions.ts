@@ -136,3 +136,14 @@ export async function renameDriverAction(driverId: string, firstName: string, la
   revalidatePath("/drivers");
   return {};
 }
+
+/** POST /drivers/:id/erase (fleetly#39), general admin only. Not reversible. */
+export async function eraseDriverAction(driverId: string): Promise<{ error?: string }> {
+  try {
+    await apiFetch(`/drivers/${driverId}/erase`, { method: "POST" });
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not erase this driver's data." };
+  }
+  revalidatePath("/drivers");
+  redirect("/drivers");
+}
