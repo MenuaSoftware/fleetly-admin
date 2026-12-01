@@ -1,4 +1,5 @@
 import { Camera, CheckCircle2, Clock, Gauge, TriangleAlert, Truck } from "lucide-react";
+import { OdometerOverrideBadge } from "@/components/odometer-override-badge";
 import { apiFetch } from "@/lib/api";
 import { SubcontractorSummary, TripDetail } from "@/lib/types";
 import { DamageList } from "@/components/damage-list";
@@ -80,7 +81,10 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
             Started
           </p>
           <p className="text-sm font-medium text-ink">{formatWhen(trip.startedAt)}</p>
-          <p className="mt-1 font-mono text-sm text-ink-2">{trip.startOdometer.toLocaleString()} km</p>
+          <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-sm text-ink-2">
+            {trip.startOdometer.toLocaleString()} km
+            {trip.startOdometerOverridden && <OdometerOverrideBadge which="start" />}
+          </p>
         </div>
         <div className="rounded-2xl border border-line bg-paper p-4 shadow-sm">
           <p className="mb-1 flex items-center gap-1.5 text-xs text-ink-3">
@@ -88,8 +92,9 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
             Ended
           </p>
           <p className="text-sm font-medium text-ink">{formatWhen(trip.endedAt)}</p>
-          <p className="mt-1 font-mono text-sm text-ink-2">
+          <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-sm text-ink-2">
             {trip.endOdometer !== null ? `${trip.endOdometer.toLocaleString()} km` : "—"}
+            {trip.endOdometerOverridden && <OdometerOverrideBadge which="end" />}
           </p>
         </div>
         {/* Only the *computed* distance earns the brand-filled treatment.
