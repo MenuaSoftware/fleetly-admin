@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Gauge, Route as RouteIcon } from "lucide-react";
 import type { TripSummary } from "@/lib/types";
+import { OdometerOverrideBadge } from "@/components/odometer-override-badge";
 import { EmptyState, LiveDot, StatusPill, type Tone } from "@/components/page-kit";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, springSnappy } from "@/lib/motion";
@@ -147,7 +148,8 @@ export function TripsTable({
               </td>
               <td className="px-5 py-3 text-xs whitespace-nowrap text-ink-3">{formatWhen(t.startedAt)}</td>
               <td className="px-5 py-3 text-right">
-                <span className="font-mono text-xs text-ink-2">
+                <span className="inline-flex items-center justify-end gap-2 font-mono text-xs text-ink-2">
+                  {(t.startOdometerOverridden || t.endOdometerOverridden) && <OdometerOverrideBadge />}
                   {t.distance !== null ? `${t.distance.toLocaleString()} km` : "—"}
                 </span>
               </td>
@@ -196,6 +198,7 @@ export function TripsTable({
                       </span>
                     </>
                   )}
+                  {(t.startOdometerOverridden || t.endOdometerOverridden) && <OdometerOverrideBadge />}
                 </p>
               </div>
               <StatusPill tone={STATE_TONE[t.state]}>{STATE_LABEL[t.state]}</StatusPill>

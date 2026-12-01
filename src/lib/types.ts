@@ -61,6 +61,9 @@ export interface TripSummary {
   vehiclePlate: string | null;
   startOdometer: number;
   endOdometer: number | null;
+  /** The driver confirmed the reading past the app's warning (fleetly#19). Optional for an older API. */
+  startOdometerOverridden?: boolean;
+  endOdometerOverridden?: boolean;
   distance: number | null;
   startedAt: string;
   endedAt: string | null;
