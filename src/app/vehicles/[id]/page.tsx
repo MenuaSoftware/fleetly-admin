@@ -59,7 +59,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
     apiFetch<TripSummary[]>(`/trips?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DocumentSummary[]>(`/documents?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DamageSummary[]>(`/vehicles/${encodeURIComponent(id)}/damage`).catch(() => []),
-    apiFetch<IncidentSummary[]>("/incidents").catch(() => []),
+    apiFetch<IncidentSummary[]>(`/incidents?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     isGeneralAdmin
       ? apiFetch<SubcontractorSummary[]>("/subcontractors").catch(() => [])
       : Promise.resolve([]),

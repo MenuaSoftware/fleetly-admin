@@ -66,16 +66,10 @@ export default async function SubcontractorDetailPage({
 
   // Recent activity across their drivers. Capped deliberately: this is a
   // snapshot on an overview screen, not the trip log.
-  const tripLists = await Promise.all(
-    theirDrivers
-      .slice(0, 12)
-      .map((d) =>
-        apiFetch<TripSummary[]>(`/trips?driverId=${encodeURIComponent(d.id)}`).catch(() => []),
-      ),
+  // One call, filtered and capped by the API (fleetly#30), instead of one per driver.
+  const trips = await apiFetch<TripSummary[]>(`/trips?subcoId=${encodeURIComponent(id)}&limit=12`).catch(
+    () => [] as TripSummary[],
   );
-  const trips = tripLists
-    .flat()
-    .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime());
 
   const activeDrivers = theirDrivers.filter((d) => d.status === "active").length;
   const inServiceVehicles = theirVehicles.filter((v) => v.status === "active").length;
