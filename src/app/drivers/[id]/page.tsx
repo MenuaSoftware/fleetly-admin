@@ -27,6 +27,7 @@ import { IncidentTimeline } from "@/components/incident-timeline";
 import { DriverStatusToggle } from "@/components/driver-status-toggle";
 import { IssueBadgeButton } from "@/components/issue-badge-button";
 import { RevokeDeviceButton } from "@/components/revoke-device-button";
+import { EditDriverName, RevokeBadgeButton } from "@/components/driver-badge-and-name";
 
 /**
  * One driver, everything about them. Until now a driver existed only as
@@ -103,6 +104,8 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
             ) : (
               <IssueBadgeButton driverId={driver.id} />
             )}
+            <RevokeBadgeButton driverId={driver.id} />
+            <EditDriverName driverId={driver.id} firstName={driver.firstName} lastName={driver.lastName} />
           </>
         }
       />

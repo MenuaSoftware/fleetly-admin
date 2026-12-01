@@ -110,3 +110,29 @@ export async function createDriverAction(
   revalidatePath("/drivers");
   redirect("/drivers");
 }
+
+export interface SimpleResult {
+  error?: string;
+}
+
+/** POST /drivers/:id/badge/revoke (fleetly#26): void a lost badge now, without issuing a new one. */
+export async function revokeBadgeAction(driverId: string): Promise<SimpleResult> {
+  try {
+    await apiFetch(`/drivers/${driverId}/badge/revoke`, { method: "POST" });
+    return {};
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not revoke the badge." };
+  }
+}
+
+/** PATCH /drivers/:id (fleetly#26): correct a misspelt name. */
+export async function renameDriverAction(driverId: string, firstName: string, lastName: string): Promise<SimpleResult> {
+  try {
+    await apiFetch(`/drivers/${driverId}`, { method: "PATCH", body: { firstName: firstName.trim(), lastName: lastName.trim() } });
+  } catch (err) {
+    return { error: err instanceof ApiError ? err.message : "Could not save the name." };
+  }
+  revalidatePath(`/drivers/${driverId}`);
+  revalidatePath("/drivers");
+  return {};
+}
