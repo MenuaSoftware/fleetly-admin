@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AuditHistory } from "@/components/audit-history";
 import Link from "next/link";
 import {
   FileText,
@@ -203,6 +204,8 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
             </p>
           )}
         </SectionCard>
+
+        <AuditHistory entityType="driver" entityId={driver.id} />
       </div>
     </PageShell>
   );
