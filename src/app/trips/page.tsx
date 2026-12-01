@@ -42,7 +42,7 @@ export default async function TripsPage({
         actions={
           <Link
             href="/trips/reconcile"
-            className="inline-flex items-center gap-2 rounded-xl border border-line-2 bg-paper px-4 py-2.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+            className="min-h-11 inline-flex items-center gap-2 rounded-full border border-line-2 bg-paper px-4 py-2.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
           >
             <Wrench className="h-4 w-4" />
             Reconcile a trip

@@ -96,7 +96,7 @@ export function TripShareManager({
                   type="button"
                   onClick={() => handleRevoke(s)}
                   disabled={busyShareId === s.id}
-                  className="shrink-0 inline-flex min-h-8 items-center rounded-lg border border-bad/30 px-2.5 py-1.5 text-xs font-medium text-bad transition-colors hover:bg-bad-bg disabled:opacity-60"
+                  className="shrink-0 inline-flex min-h-11 items-center rounded-full border border-bad/30 px-2.5 py-1.5 text-xs font-medium text-bad transition-colors hover:bg-bad-bg disabled:opacity-60"
                 >
                   {busyShareId === s.id ? "…" : "Revoke"}
                 </button>
@@ -111,7 +111,7 @@ export function TripShareManager({
             value={subcoId}
             onChange={(e) => setSubcoId(e.target.value)}
             disabled={isBusy}
-            className="flex-1 rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+            className="flex-1 min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
           >
             <option value="">Share with a subcontractor…</option>
             {subcontractors.map((s) => (
@@ -124,7 +124,7 @@ export function TripShareManager({
             type="button"
             onClick={handleGrant}
             disabled={isBusy || !subcoId}
-            className="rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
           >
             {isBusy ? "Sharing…" : "Share"}
           </button>

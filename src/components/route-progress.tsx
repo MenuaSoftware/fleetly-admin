@@ -98,7 +98,7 @@ export function RouteProgressProvider({ children }: { children: React.ReactNode 
                 unknowable, and a bar that reaches 100% before the page
                 does is a lie. The commit is what completes it. */}
             <motion.div
-              className="h-full origin-left bg-brand shadow-[0_0_8px_rgb(var(--brand-glow)/0.7)]"
+              className="h-full origin-left bg-brand"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 0.9 }}
               transition={{ duration: 6, ease: [0.1, 0.9, 0.2, 1] }}

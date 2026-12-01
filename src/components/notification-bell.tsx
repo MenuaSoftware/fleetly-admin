@@ -142,7 +142,7 @@ export function NotificationBell() {
 
       <PopoverContent align="end" className="w-80 p-0">
         <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
-          <p className="font-display text-sm font-semibold text-ink">Notifications</p>
+          <p className="font-display font-medium text-sm text-ink">Notifications</p>
           {unread > 0 && (
             <span className="font-mono text-xs text-brand">{unread} unread</span>
           )}
@@ -189,7 +189,7 @@ export function NotificationBell() {
         <Link
           href="/notifications"
           onClick={() => setOpen(false)}
-          className="block border-t border-line px-3.5 py-2.5 text-center text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+          className="inline-flex min-h-11 items-center justify-center block border-t border-line px-3.5 py-2.5 text-center text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
         >
           View all notifications
         </Link>

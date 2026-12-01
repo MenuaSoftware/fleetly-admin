@@ -85,7 +85,7 @@ export function EditDriverName({ driverId, firstName, lastName }: { driverId: st
   }
 
   const field =
-    "rounded-xl border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+    "min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
   return (
     <div className="flex w-full flex-wrap items-end gap-2">
       <label className="flex flex-col gap-1 text-xs text-ink-2">

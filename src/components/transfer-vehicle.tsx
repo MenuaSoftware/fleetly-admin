@@ -62,7 +62,7 @@ export function TransferVehicle({
           onChange={(e) => setTarget(e.target.value)}
           disabled={busy}
           aria-label="New owner"
-          className="min-w-48 rounded-xl border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="min-w-48 min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         >
           <option value="">Choose the new owner…</option>
           {options.map((s) => (

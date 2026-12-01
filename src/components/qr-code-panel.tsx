@@ -130,7 +130,7 @@ export function QrCodePanel({
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line-2 px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-200 hover:bg-wash focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-200 hover:bg-wash focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
         >
           <Printer className="h-3.5 w-3.5" aria-hidden />
           Print
@@ -139,7 +139,7 @@ export function QrCodePanel({
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors duration-200 hover:bg-brand-soft focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors duration-200 hover:bg-brand-soft focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
         >
           <motion.span
             key={copyState}

@@ -46,7 +46,7 @@ export function EraseDriver({ driverId, name }: { driverId: string; name: string
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           disabled={busy}
-          className="rounded-xl border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-bad focus:outline-none"
+          className="min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-bad focus:outline-none"
         />
       </label>
       <div className="flex gap-2">

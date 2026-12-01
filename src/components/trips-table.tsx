@@ -54,7 +54,7 @@ export function TripFilterTabs({ active }: { active: TripState }) {
               <motion.span
                 layoutId="trip-filter-pill"
                 transition={reduced ? { duration: 0 } : springSnappy}
-                className="absolute inset-0 rounded-full bg-brand shadow-[0_2px_10px_-2px_rgb(var(--brand-glow)/0.5)]"
+                className="absolute inset-0 rounded-full bg-brand"
               />
             )}
             <span className="relative">{STATE_LABEL[s]}</span>
@@ -113,7 +113,7 @@ export function TripsTable({
               <th
                 key={h || i}
                 className={cn(
-                  "px-5 py-2.5 font-mono text-micro font-medium tracking-[0.12em] text-ink-3 uppercase",
+                  "px-5 py-2.5 text-micro font-medium text-ink-3",
                   h === "Distance" && "text-right",
                 )}
               >

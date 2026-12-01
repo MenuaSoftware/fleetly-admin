@@ -3,7 +3,9 @@
 @import "shadcn/tailwind.css";
 
 /*
-  Fleetly design tokens.
+  Fleetly design tokens. The rules behind them: ../fleetly/docs/design.md
+  (AK Lease's design system, with Fleetly's crimson). Contrast of every
+  text pair is checked by scripts/check-contrast.mjs (npm run check:contrast).
 
   Two token families live here and they are deliberately kept apart:
 
@@ -28,20 +30,27 @@
   /* Four surface levels, outermost first. --shell is the plane the
      floating sidebar and content panel sit on; it has to be darker than
      --wash or the inset shell reads as a seam rather than a gap. */
-  --shell: #eaeaf0;
+  --shell: #ebebee;
   --paper: #ffffff;
-  --wash: #f7f7fa;
+  --wash: #f5f5f6;
   --raised: #ffffff;
-  --sunken: #f1f1f6;
+  --sunken: #f0f0f2;
 
   /* --- text --- */
-  --ink: #0f0f14;
-  --ink-2: #52525f;
-  --ink-3: #8e8e9e;
+  --ink: #111115;
+  --ink-2: #55555e;
+  /* Hints and placeholders only: below AA for body text on purpose. */
+  --ink-3: #8a8a93;
 
   /* --- hairlines --- */
-  --line: #e8e8ef;
-  --line-2: #d6d6e0;
+  --line: #e4e4e8;
+  --line-2: #d0d0d6;
+
+  /* --- dark cards for the blocks that matter (Night, Graphite) --- */
+  --night: #111115;
+  --graphite: #1e1e24;
+  --on-night: #f5f5f6;
+  --on-night-2: #c4c4cc;
 
   /* --- brand (crimson, from the design reference) --- */
   --brand: #d90429;
@@ -51,18 +60,20 @@
   --brand-glow: 217 4 41;
 
   /* --- semantic status --- */
-  --ok: #0e9f6e;
-  --ok-bg: #e6f6f0;
-  --warn: #d97706;
-  --warn-bg: #fef6e7;
-  --bad: #d90429;
+  /* Status tones double as small text on their -bg, so each is dark
+     enough for AA there (the old #0e9f6e and #d97706 were not). */
+  --ok: #0b7a55;
+  --ok-bg: #e6f4ee;
+  --warn: #9a5b00;
+  --warn-bg: #fbf1df;
+  --bad: #c4031f;
   --bad-bg: #fff0f2;
-  --info: #2563eb;
-  --info-bg: #eff6ff;
+  --info: #1d4fd8;
+  --info-bg: #eef3fe;
 
   /* --- data-viz ramp: distinct hues for stat tiles and charts --- */
   --viz-1: #d90429;
-  --viz-2: #7c3aed;
+  --viz-2: #1d4fd8;
   --viz-3: #0891b2;
   --viz-4: #d97706;
   --viz-5: #059669;
@@ -89,10 +100,11 @@
     0 10px 20px -8px hsl(var(--shadow-color) / 0.14),
     0 24px 48px -16px hsl(var(--shadow-color) / 0.18),
     var(--edge-light);
-  --shadow-glow: 0 0 0 1px rgb(var(--brand-glow) / 0.12), 0 8px 28px -6px rgb(var(--brand-glow) / 0.28);
-
-  /* Strength of the pointer-tracked highlight on interactive cards. */
-  --spotlight: rgb(var(--brand-glow) / 0.10);
+  /* No coloured glow and no pointer spotlight: decoration, not
+     information (docs/design.md, "no AI look"). Kept as tokens so older
+     class names still resolve to something quiet. */
+  --shadow-glow: var(--shadow-card-sm);
+  --spotlight: transparent;
 
   /* --- shell metrics --- */
   --sidebar-w: 16rem;
@@ -155,6 +167,11 @@
   --brand-ink: #1a0308;
   --brand-glow: 255 77 106;
 
+  --night: #000000;
+  --graphite: #1c1c22;
+  --on-night: #f4f4f8;
+  --on-night-2: #b4b4c4;
+
   --ok: #34d399;
   --ok-bg: #0d2a20;
   --warn: #fbbf24;
@@ -165,7 +182,7 @@
   --info-bg: #0f1f38;
 
   --viz-1: #ff4d6a;
-  --viz-2: #a78bfa;
+  --viz-2: #60a5fa;
   --viz-3: #22d3ee;
   --viz-4: #fbbf24;
   --viz-5: #34d399;
@@ -187,9 +204,8 @@
     0 10px 20px -8px hsl(var(--shadow-color) / 0.65),
     0 24px 48px -16px hsl(var(--shadow-color) / 0.75),
     var(--edge-light);
-  --shadow-glow: 0 0 0 1px rgb(var(--brand-glow) / 0.22), 0 8px 30px -6px rgb(var(--brand-glow) / 0.35);
-
-  --spotlight: rgb(var(--brand-glow) / 0.16);
+  --shadow-glow: var(--shadow-card-sm);
+  --spotlight: transparent;
 }
 
 @theme inline {
@@ -208,6 +224,11 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-soft: var(--brand-soft);
   --color-brand-ink: var(--brand-ink);
+
+  --color-night: var(--night);
+  --color-graphite: var(--graphite);
+  --color-on-night: var(--on-night);
+  --color-on-night-2: var(--on-night-2);
 
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
@@ -229,10 +250,9 @@
   --shadow-lg: var(--shadow-card-lg);
   --shadow-glow: var(--shadow-glow);
 
-  /* Space Grotesk carries display/headings (technical character without
-     being a novelty face), Inter carries dense UI text where legibility
-     at 12–14px is what actually matters, JetBrains Mono stays reserved
-     for real data — plates, odometers, ids. */
+  /* One face: Archivo (docs/design.md). Headings in the wide cut; no
+     monospace, figures are tabular instead (see body below). font-mono
+     and font-display stay as names so existing classes keep working. */
   /* One micro size for eyebrows, metric labels and status pills. There
      were four arbitrary values (0.6 / 0.65 / 0.68 / 0.7rem) doing this
      same job, and the smallest of them rendered at 9.6px — genuinely
@@ -241,9 +261,9 @@
   --text-micro: 0.6875rem;
   --text-micro--line-height: calc(1 / 0.6875);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
 
   --animate-fade-in: fade-in 0.35s ease-out both;
   --animate-slide-up: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -284,13 +304,17 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* docs/design.md: fields 16 (rounded-xl), cards 24 (rounded-2xl),
+     buttons and chips a pill (rounded-full). */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @keyframes fade-in {
@@ -331,8 +355,17 @@ html.dark {
 }
 
 body {
-  font-family: var(--font-sans), -apple-system, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  /* Plates, kilometres and times line up everywhere, without a
+     monospace face. */
+  font-variant-numeric: tabular-nums;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Lucide at the one stroke weight (docs/design.md). */
+svg.lucide {
+  stroke-width: 1.6;
 }
 
 /* Themed browser surfaces — the cheapest signal a page was built, not
@@ -441,9 +474,16 @@ body {
   html {
     @apply font-sans;
   }
-  h1, h2, h3, h4 {
-    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-    letter-spacing: -0.011em;
+  /* Headings carry the wide cut, like AK Lease's wordmark. */
+  h1, h2, .font-display {
+    font-stretch: 125%;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   /* Native selects are the one control that still renders with an OS

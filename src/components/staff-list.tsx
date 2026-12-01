@@ -61,7 +61,7 @@ export function StaffList({ staff, selfId }: { staff: StaffRow[]; selfId?: strin
           action={
             <Link
               href="/staff/invite"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink"
             >
               <Plus className="h-4 w-4" />
               Invite staff

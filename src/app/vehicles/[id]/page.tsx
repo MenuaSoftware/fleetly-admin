@@ -193,7 +193,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           actions={
             <Link
               href="/documents"
-              className="inline-flex min-h-8 items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               Manage
             </Link>
@@ -211,7 +211,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
         >
           {itsIncidents.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="font-display text-sm font-semibold text-ink">Nothing reported</p>
+              <p className="font-display font-medium text-sm text-ink">Nothing reported</p>
               <p className="mt-1 text-sm text-ink-3">
                 No breakdown or new damage has been reported against this vehicle.
               </p>
