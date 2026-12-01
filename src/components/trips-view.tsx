@@ -48,7 +48,15 @@ const SORTS: SortOption<TripSummary>[] = [
  * now. The ?driverId=/?vehicleId= filters already added to that
  * endpoint are the first half of that work.
  */
-export function TripsView({ trips, filter }: { trips: TripSummary[]; filter: TripState }) {
+export function TripsView({
+  trips,
+  filter,
+  openLongerThanHours = null,
+}: {
+  trips: TripSummary[];
+  filter: TripState;
+  openLongerThanHours?: number | null;
+}) {
   const [search, setSearch] = useState("");
 
   const searchFields = useCallback(
@@ -78,7 +86,7 @@ export function TripsView({ trips, filter }: { trips: TripSummary[]; filter: Tri
       )}
 
       <SectionCard flush>
-        <TripsTable trips={c.items} filter={filter} />
+        <TripsTable trips={c.items} filter={filter} openLongerThanHours={openLongerThanHours} />
       </SectionCard>
 
       {trips.length > 0 && (

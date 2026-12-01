@@ -5,6 +5,8 @@ import { TripSummary } from "@/lib/types";
 import { PageHeader, PageShell } from "@/components/page-kit";
 import { TripFilterTabs, type TripState } from "@/components/trips-table";
 import { TripsView } from "@/components/trips-view";
+import { StaleTripsToggle } from "@/components/stale-trips-toggle";
+import { parseHours, staleTripAfterHours } from "@/lib/stale-trips";
 
 /**
  * docs/product-brief.md's dispatcher panel requirements, close to
@@ -17,13 +19,18 @@ import { TripsView } from "@/components/trips-view";
 export default async function TripsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ state?: string }>;
+  searchParams: Promise<{ state?: string; openLongerThan?: string }>;
 }) {
-  const { state } = await searchParams;
+  const { state, openLongerThan } = await searchParams;
   const activeFilter: TripState =
     state === "completed" || state === "force_closed" ? state : "active";
+  // Only an active trip can be open too long (fleetly#31).
+  const openLongerThanHours = activeFilter === "active" ? parseHours(openLongerThan) : null;
+  const threshold = staleTripAfterHours();
 
-  const trips = await apiFetch<TripSummary[]>(`/trips?state=${activeFilter}`);
+  const query = new URLSearchParams({ state: activeFilter });
+  if (openLongerThanHours) query.set("openLongerThanHours", String(openLongerThanHours));
+  const trips = await apiFetch<TripSummary[]>(`/trips?${query}`);
 
   return (
     <PageShell>
@@ -43,11 +50,14 @@ export default async function TripsPage({
         }
       />
 
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <TripFilterTabs active={activeFilter} />
+        {activeFilter === "active" && (threshold || openLongerThanHours) && (
+          <StaleTripsToggle hours={openLongerThanHours ?? threshold!} on={openLongerThanHours !== null} />
+        )}
       </div>
 
-      <TripsView trips={trips} filter={activeFilter} />
+      <TripsView trips={trips} filter={activeFilter} openLongerThanHours={openLongerThanHours} />
     </PageShell>
   );
 }
