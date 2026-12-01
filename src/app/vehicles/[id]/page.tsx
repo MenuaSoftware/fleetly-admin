@@ -22,6 +22,7 @@ import {
 } from "@/components/detail-kit";
 import { IncidentTimeline } from "@/components/incident-timeline";
 import { DamageList } from "@/components/damage-list";
+import { ReportDamageDialog } from "@/components/report-damage-dialog";
 import { VehicleStatusToggle } from "@/components/vehicle-status-toggle";
 
 const BODY_TYPE_LABEL: Record<VehicleSummary["bodyType"], string> = {
@@ -129,6 +130,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
               : `${damage.length} recorded · ${openDamage.length} still open`
           }
           icon={<TriangleAlert className="h-4 w-4" />}
+          actions={<ReportDamageDialog vehicleId={vehicle.id} plate={vehicle.plate} />}
           flush
         >
           {damage.length === 0 ? (
