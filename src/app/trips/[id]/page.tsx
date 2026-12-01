@@ -69,6 +69,9 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
           {trip.closureReasonCode && (
             <p className="text-xs text-ink-3">{trip.closureReasonCode.replaceAll("_", " ")}</p>
           )}
+          {trip.scannerLabel && (
+            <p className="text-xs text-ink-3 tabular-nums">Scanner {trip.scannerLabel}</p>
+          )}
         </div>
       </div>
 
