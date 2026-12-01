@@ -161,7 +161,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
           actions={
             <Link
               href="/documents"
-              className="inline-flex min-h-8 items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               Manage
             </Link>
@@ -179,7 +179,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
         >
           {theirIncidents.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="font-display text-sm font-semibold text-ink">Nothing reported</p>
+              <p className="font-display font-medium text-sm text-ink">Nothing reported</p>
               <p className="mt-1 text-sm text-ink-3">
                 This driver has not reported a breakdown or new damage.
               </p>

@@ -171,7 +171,7 @@ export function SidebarNav({
           {collapsed ? (
             <div className="mx-auto mb-1 h-px w-6 bg-line" />
           ) : (
-            <p className="px-3 pb-1 font-mono text-micro font-medium tracking-[0.14em] text-ink-3 uppercase">
+            <p className="px-3 pb-1 text-micro font-medium text-ink-3">
               Administration
             </p>
           )}

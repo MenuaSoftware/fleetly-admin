@@ -27,7 +27,7 @@ export function CreateScannerForm({ subcontractors }: { subcontractors: Subcontr
           maxLength={64}
           disabled={isPending}
           placeholder="SC-01"
-          className="w-full rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink tabular-nums placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+          className="w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink tabular-nums placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
         />
       </div>
       {subcontractors.length > 0 && (
@@ -41,7 +41,7 @@ export function CreateScannerForm({ subcontractors }: { subcontractors: Subcontr
             required
             defaultValue=""
             disabled={isPending}
-            className="w-full rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            className="w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="" disabled>
               Choose…

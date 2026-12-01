@@ -86,7 +86,7 @@ export function SubcontractorManager({ subcontractors: initial }: { subcontracto
                       type="button"
                       onClick={() => handleSave(s.id)}
                       disabled={busyId === s.id}
-                      className="inline-flex min-h-8 items-center rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center rounded-full bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
                     >
                       Save
                     </button>
@@ -94,7 +94,7 @@ export function SubcontractorManager({ subcontractors: initial }: { subcontracto
                       type="button"
                       onClick={() => setEditingId(null)}
                       disabled={busyId === s.id}
-                      className="inline-flex min-h-8 items-center rounded-lg border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:bg-wash disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center rounded-full border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:bg-wash disabled:opacity-60"
                     >
                       Cancel
                     </button>
@@ -115,7 +115,7 @@ export function SubcontractorManager({ subcontractors: initial }: { subcontracto
                     <button
                       type="button"
                       onClick={() => startEdit(s)}
-                      className="shrink-0 inline-flex min-h-8 items-center rounded-lg border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+                      className="shrink-0 inline-flex min-h-11 items-center rounded-full border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
                     >
                       Rename
                     </button>
@@ -140,13 +140,13 @@ export function SubcontractorManager({ subcontractors: initial }: { subcontracto
             onChange={(e) => setNewName(e.target.value)}
             disabled={isCreating}
             placeholder="Company name"
-            className="flex-1 rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+            className="flex-1 min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
           />
           <button
             type="button"
             onClick={handleCreate}
             disabled={isCreating || !newName.trim()}
-            className="rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
           >
             {isCreating ? "Adding…" : "Add"}
           </button>

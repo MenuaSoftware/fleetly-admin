@@ -113,11 +113,11 @@ export function PageHeader({
         )}
         <div className="min-w-0">
           {eyebrow && (
-            <p className="mb-1 font-mono text-micro font-medium tracking-[0.14em] text-ink-3 uppercase">
+            <p className="mb-1 text-micro font-medium text-ink-3">
               {eyebrow}
             </p>
           )}
-          <h1 className="truncate font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">{title}</h1>
+          <h1 className="truncate font-display font-medium text-2xl text-ink sm:text-[1.75rem]">{title}</h1>
           {description && <p className="mt-1 text-sm text-ink-2">{description}</p>}
         </div>
       </div>
@@ -168,32 +168,27 @@ export function StatTile({
       )}
     >
       {spot.enabled && <span {...spot.layerProps} />}
-      {/* Square-edged: the card clips it to the right shape. */}
-      <span
-        className={cn(
-          "absolute inset-x-0 top-0 h-0.75 opacity-80 transition-opacity group-hover/card:opacity-100",
-          TONE_BAR[tone],
-        )}
-      />
       <div className="relative mb-3 flex items-start justify-between gap-2">
         {icon && (
           <span
             className={cn(
-              "flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-200 group-hover/card:scale-105",
-              TONE_SURFACE[tone],
+              // One accent (docs/design.md): the icon is quiet unless the
+              // number asks for attention (warn or bad).
+              "flex h-9 w-9 items-center justify-center rounded-full",
+              tone === "warn" || tone === "bad" ? TONE_SURFACE[tone] : "bg-sunken text-ink-2",
             )}
           >
             {icon}
           </span>
         )}
         {hint && (
-          <span className="font-mono text-micro tracking-wide text-ink-3 uppercase">{hint}</span>
+          <span className="text-xs text-ink-3">{hint}</span>
         )}
       </div>
       <AnimatedNumber
         value={value}
         data-testid="stat-value"
-        className="relative block font-mono text-[1.85rem] leading-none font-semibold tracking-tight text-ink"
+        className="font-display relative block text-[1.85rem] leading-none text-ink"
       />
       <p className="relative mt-1.5 text-xs text-ink-2">{label}</p>
     </motion.div>
@@ -233,7 +228,7 @@ export function SectionCard({
           <div className="flex min-w-0 items-center gap-2.5">
             {icon && <span className="shrink-0 text-ink-3">{icon}</span>}
             <div className="min-w-0">
-              {title && <h2 className="truncate font-display text-sm font-semibold text-ink">{title}</h2>}
+              {title && <h2 className="truncate font-display font-medium text-sm text-ink">{title}</h2>}
               {description && <p className="truncate text-xs text-ink-3">{description}</p>}
             </div>
           </div>
@@ -271,7 +266,7 @@ export function EmptyState({
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sunken text-ink-3">{icon}</span>
       )}
       <div>
-        <p className="font-display text-sm font-semibold text-ink">{title}</p>
+        <p className="font-display font-medium text-sm text-ink">{title}</p>
         {description && <p className="mx-auto mt-1 max-w-sm text-sm text-ink-3">{description}</p>}
       </div>
       {action}

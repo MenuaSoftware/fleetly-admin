@@ -142,11 +142,15 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
           {trip.photos.length === 0 ? (
             <EmptyState
               icon={<Camera className="h-5 w-5" />}
-              title="No photos yet"
+              title={trip.state === "active" ? "No photos yet" : "No photos"}
               description={
                 trip.state === "active"
                   ? "The driver photographs the vehicle when they close the trip."
-                  : "Manually reconciled trips carry no photos or confirmations by design."
+                  : trip.origin === "manual_reconciliation"
+                    ? "Manually reconciled trips carry no photos or confirmations by design."
+                    : trip.state === "force_closed"
+                      ? "This trip was force-closed before the driver took the closing photos."
+                      : "No photos were kept for this trip, or they were removed under the retention policy."
               }
             />
           ) : (

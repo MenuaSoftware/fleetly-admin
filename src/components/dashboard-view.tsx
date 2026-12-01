@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { DriverSummary, IncidentSummary, PendingDeviceSummary, TripSummary, VehicleSummary } from "@/lib/types";
 import { PageShell, SectionCard, StatTile, EmptyState, LiveDot, StatusPill } from "@/components/page-kit";
-import { AuroraBackdrop, Stagger, StaggerItem } from "@/components/motion-primitives";
+import { Stagger, StaggerItem } from "@/components/motion-primitives";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -117,21 +117,18 @@ export function DashboardView({ data, email }: { data: DashboardData; email?: st
 
   return (
     <PageShell width="full">
-      {/* Masthead */}
-      <div className="relative mb-6 overflow-hidden rounded-3xl border border-line bg-paper px-5 py-6 shadow-sm sm:px-7 sm:py-7">
-        <AuroraBackdrop />
+      {/* Masthead: the one dark card, for the state of the fleet right now. */}
+      <div className="relative mb-6 overflow-hidden rounded-2xl bg-night px-5 py-6 text-on-night sm:px-7 sm:py-7">
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="mb-2 flex items-center gap-2">
               <LiveDot tone="ok" />
-              <span className="font-mono text-micro tracking-[0.14em] text-ink-3 uppercase">
-                Fleet live
-              </span>
+              <span className="text-xs text-on-night-2">Fleet live</span>
             </div>
-            <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+            <h1 className="font-display font-medium text-2xl text-on-night sm:text-3xl">
               {greetName ? `Welcome back, ${greetName}` : "Fleet overview"}
             </h1>
-            <p className="mt-1.5 max-w-lg text-sm text-ink-2">
+            <p className="mt-1.5 max-w-lg text-sm text-on-night-2">
               {activeTrips === null
                 ? "Live trip data is unavailable right now."
                 : activeTrips.length === 0
@@ -142,14 +139,14 @@ export function DashboardView({ data, email }: { data: DashboardData; email?: st
           <div className="flex flex-wrap gap-2">
             <Link
               href="/trips"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink shadow-[0_2px_12px_-2px_rgb(var(--brand-glow)/0.5)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-strong"
             >
               <RouteIcon className="h-4 w-4" />
               View trips
             </Link>
             <Link
               href="/trips/reconcile"
-              className="inline-flex items-center gap-2 rounded-xl border border-line-2 bg-paper px-4 py-2.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full border border-on-night-2/40 px-4 py-2.5 text-sm font-semibold text-on-night transition-colors hover:bg-graphite"
             >
               <Wrench className="h-4 w-4" />
               Reconcile
@@ -211,7 +208,7 @@ export function DashboardView({ data, email }: { data: DashboardData; email?: st
           actions={
             <Link
               href="/trips"
-              className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               All trips
               <ArrowRight className="h-3 w-3" />
@@ -319,7 +316,7 @@ export function DashboardView({ data, email }: { data: DashboardData; email?: st
           actions={
             <Link
               href="/incidents"
-              className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               All incidents
               <ArrowRight className="h-3 w-3" />

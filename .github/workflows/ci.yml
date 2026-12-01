@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # Every text colour pair passes WCAG AA (docs/design.md).
+      - run: npm run check:contrast
       # LayoutProps/PageProps are generated types in Next 16; typegen
       # writes them without a full build.
       - run: npx next typegen

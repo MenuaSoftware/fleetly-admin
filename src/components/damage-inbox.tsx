@@ -63,7 +63,7 @@ export function DamageInbox({ items: initial }: { items: DamageInboxItem[] }) {
           <li key={d.id} className="rounded-2xl border border-line bg-paper p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-display text-base font-semibold text-ink">
+                <p className="font-display font-medium text-base text-ink">
                   <Link href={`/vehicles/${d.vehicleId}`} className="tabular-nums hover:underline">
                     {d.vehiclePlate ?? "Vehicle"}
                   </Link>

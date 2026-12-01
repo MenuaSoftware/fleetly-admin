@@ -170,7 +170,7 @@ export function ReportDamageDialog({ vehicleId, plate }: { vehicleId: string; pl
             value={note}
             onChange={(e) => setNote(e.target.value)}
             rows={3}
-            className="rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm font-normal text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            className="min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm font-normal text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             placeholder="Dent in the sliding door, about 10 cm"
           />
         </label>

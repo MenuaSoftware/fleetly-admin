@@ -28,13 +28,17 @@ const PAGE_TITLES: Record<string, string> = {
   "/staff": "Staff",
   "/document-types": "Document types",
   "/retention": "Retention",
+  "/damage": "Damage",
+  "/scanners": "Scanners",
+  "/account": "Account",
 };
 
 function pageTitleFor(pathname: string): string {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   const segments = pathname.split("/").filter(Boolean);
   const match = Object.entries(PAGE_TITLES).find(([href]) => href !== "/" && pathname.startsWith(href));
-  return match?.[1] ?? segments[0]?.replace(/-/g, " ") ?? "Fleetly";
+  const fallback = segments[0]?.replace(/-/g, " ");
+  return match?.[1] ?? (fallback ? fallback[0].toUpperCase() + fallback.slice(1) : "Fleetly");
 }
 
 function Wordmark({ compact = false }: { compact?: boolean }) {
@@ -43,11 +47,11 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       href="/"
       className="flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
     >
-      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand font-display text-sm font-bold text-brand-ink shadow-[0_2px_10px_-2px_rgb(var(--brand-glow)/0.55)]">
+      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand font-display font-medium text-sm text-brand-ink">
         F
       </span>
       {!compact && (
-        <span className="font-display text-lg font-bold tracking-tight text-ink">Fleetly</span>
+        <span className="font-display font-medium text-lg text-ink">Fleetly</span>
       )}
     </Link>
   );
@@ -217,7 +221,7 @@ export function AppShell({
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="min-w-0 shrink truncate font-display text-base font-semibold text-ink">
+            <h1 className="min-w-0 shrink truncate font-display font-medium text-base text-ink">
               {pageTitleFor(pathname)}
             </h1>
 

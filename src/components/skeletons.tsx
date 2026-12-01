@@ -115,7 +115,7 @@ export function FormPageSkeleton() {
 export function DashboardSkeleton() {
   return (
     <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <SkeletonBar className="mb-6 h-36 rounded-3xl" />
+      <SkeletonBar className="mb-6 h-36 rounded-2xl" />
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <SkeletonBar key={i} className="h-32 rounded-2xl" />

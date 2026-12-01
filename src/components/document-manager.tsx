@@ -202,7 +202,7 @@ export function DocumentManager({
           setDocuments([]);
           loadDocuments(entityKind, id);
         }}
-        className="mb-6 w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+        className="mb-6 w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
       >
         <option value="">{`Select a ${entityKind}…`}</option>
         {entities.map((e) => (
@@ -247,7 +247,7 @@ export function DocumentManager({
                           <button
                             type="button"
                             onClick={() => handleView(d.id)}
-                            className="rounded-lg border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-wash"
+                            className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-wash"
                           >
                             View
                           </button>
@@ -256,7 +256,7 @@ export function DocumentManager({
                           type="button"
                           onClick={() => handleDelete(d.id)}
                           disabled={busyId === d.id}
-                          className="rounded-lg border border-bad/30 px-2.5 py-1.5 text-xs font-medium text-bad transition-colors hover:bg-bad-bg disabled:opacity-60"
+                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-bad/30 px-2.5 py-1.5 text-xs font-medium text-bad transition-colors hover:bg-bad-bg disabled:opacity-60"
                         >
                           {busyId === d.id ? "…" : "Delete"}
                         </button>
@@ -281,7 +281,7 @@ export function DocumentManager({
               value={typeId}
               onChange={(e) => setTypeId(e.target.value)}
               disabled={isUploading}
-              className="mb-3 w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+              className="mb-3 w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
             >
               <option value="">Select a document type…</option>
               {availableTypes.map((t) => (
@@ -300,7 +300,7 @@ export function DocumentManager({
               value={expiryDate}
               onChange={(e) => setExpiryDate(e.target.value)}
               disabled={isUploading}
-              className="mb-3 w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+              className="mb-3 w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
             />
 
             <input
@@ -321,7 +321,7 @@ export function DocumentManager({
               type="button"
               onClick={handleUpload}
               disabled={isUploading || !typeId || !expiryDate}
-              className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
+              className="min-h-11 w-full rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
             >
               {isUploading ? (uploadStage ?? "Uploading…") : "Upload"}
             </button>

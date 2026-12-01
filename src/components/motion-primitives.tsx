@@ -174,20 +174,3 @@ export function LiftCard({
     </motion.div>
   );
 }
-
-/**
- * Ambient brand-tinted glow behind a hero surface. Purely decorative,
- * pointer-events-none, and cheap: two blurred radial blobs on a slow
- * transform loop, no per-frame JS.
- */
-export function AuroraBackdrop({ className }: { className?: string }) {
-  return (
-    <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      <div className="absolute -top-24 -left-16 h-64 w-64 animate-aurora rounded-full bg-brand/16 blur-3xl" />
-      <div
-        className="absolute -top-10 right-0 h-56 w-56 animate-aurora rounded-full bg-viz-2/14 blur-3xl"
-        style={{ animationDelay: "-7s" }}
-      />
-    </div>
-  );
-}

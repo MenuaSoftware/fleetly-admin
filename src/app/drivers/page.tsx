@@ -47,7 +47,7 @@ export default async function DriversPage() {
         actions={
           <Link
             href="/drivers/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink shadow-[0_2px_12px_-2px_rgb(var(--brand-glow)/0.5)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+            className="min-h-11 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink transition-transform hover:scale-[1.02] active:scale-[0.99]"
           >
             <Plus className="h-4 w-4" />
             New driver

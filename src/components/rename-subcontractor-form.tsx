@@ -71,7 +71,7 @@ export function RenameSubcontractorForm({ id, name }: { id: string; name: string
             setError(null);
           }
         }}
-        className="min-w-0 flex-1 rounded-xl border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none disabled:opacity-60"
+        className="min-w-0 flex-1 min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none disabled:opacity-60"
       />
       <Button type="button" size="sm" onClick={handleSave} disabled={isPending}>
         {isPending ? <Loader2 className="animate-spin" /> : <Check />}

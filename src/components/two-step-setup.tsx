@@ -86,7 +86,7 @@ export function TwoStepSetup() {
           maxLength={6}
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          className="w-36 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-lg tabular-nums tracking-widest text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="w-36 min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-lg tabular-nums tracking-widest text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
       </label>
       <Button onClick={() => verify(factorId)} disabled={busy}>
