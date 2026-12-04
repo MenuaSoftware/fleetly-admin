@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -71,7 +73,7 @@ export function AccountMenu({
           aria-label="Account menu"
           className="flex h-9 items-center gap-2 rounded-xl border border-line bg-paper pr-2.5 pl-1.5 transition-colors hover:border-line-2 hover:bg-sunken"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-soft font-display text-micro font-semibold text-brand">
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-soft font-display font-medium text-micro text-brand">
             {initials(email)}
           </span>
           <span className="hidden max-w-[10rem] truncate text-xs text-ink-2 lg:inline">{email}</span>
@@ -80,7 +82,7 @@ export function AccountMenu({
 
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="flex items-start gap-2.5 py-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft font-display text-xs font-semibold text-brand">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft font-display font-medium text-xs text-brand">
             {initials(email)}
           </span>
           <span className="min-w-0">
@@ -91,6 +93,15 @@ export function AccountMenu({
             </span>
           </span>
         </DropdownMenuLabel>
+
+        <DropdownMenuSeparator />
+
+        <DropdownMenuItem asChild>
+          <Link href="/account/security">
+            <ShieldCheck />
+            Two-step verification
+          </Link>
+        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
 

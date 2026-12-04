@@ -52,7 +52,7 @@ export function ForceCloseTripForm({ tripId }: { tripId: string }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="rounded-xl border border-bad/30 px-4 py-2.5 text-sm font-medium text-bad transition-colors hover:bg-bad-bg"
+        className="inline-flex min-h-11 items-center justify-center rounded-full border border-bad/30 px-4 py-2.5 text-sm font-medium text-bad transition-colors hover:bg-bad-bg"
       >
         Force close trip
       </button>
@@ -77,7 +77,7 @@ export function ForceCloseTripForm({ tripId }: { tripId: string }) {
           onChange={(e) => setReasonCode(e.target.value)}
           required
           disabled={isSubmitting}
-          className="w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+          className="w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
         >
           <option value="" disabled>
             Select a reason
@@ -101,7 +101,7 @@ export function ForceCloseTripForm({ tripId }: { tripId: string }) {
           value={endOdometer}
           onChange={(e) => setEndOdometer(e.target.value)}
           disabled={isSubmitting}
-          className="w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+          className="w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
         />
       </div>
 
@@ -115,7 +115,7 @@ export function ForceCloseTripForm({ tripId }: { tripId: string }) {
           onChange={(e) => setReasonNote(e.target.value)}
           disabled={isSubmitting}
           rows={2}
-          className="w-full rounded-lg border border-line-2 bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
+          className="w-full min-h-11 rounded-xl border border-line-2 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-wash"
         />
       </div>
 
@@ -130,7 +130,7 @@ export function ForceCloseTripForm({ tripId }: { tripId: string }) {
           type="button"
           onClick={() => setIsOpen(false)}
           disabled={isSubmitting}
-          className="rounded-lg border border-line-2 px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-wash disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-2 px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-wash disabled:opacity-60"
         >
           Cancel
         </button>

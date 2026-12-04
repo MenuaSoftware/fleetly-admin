@@ -13,6 +13,8 @@ import {
   Route,
   Smartphone,
   TriangleAlert,
+  ScanBarcode,
+  ShieldAlert,
   Truck,
   UserCog,
   Users,
@@ -34,9 +36,11 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/trips", label: "Trips", icon: Route },
   { href: "/incidents", label: "Incidents", icon: TriangleAlert },
+  { href: "/damage", label: "Damage", icon: ShieldAlert },
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/drivers", label: "Drivers", icon: Users },
   { href: "/vehicles", label: "Vehicles", icon: Truck },
+  { href: "/scanners", label: "Scanners", icon: ScanBarcode },
   { href: "/documents", label: "Documents", icon: FileText },
   { href: "/devices", label: "Devices", icon: Smartphone },
 ];
@@ -167,7 +171,7 @@ export function SidebarNav({
           {collapsed ? (
             <div className="mx-auto mb-1 h-px w-6 bg-line" />
           ) : (
-            <p className="px-3 pb-1 font-mono text-micro font-medium tracking-[0.14em] text-ink-3 uppercase">
+            <p className="px-3 pb-1 text-micro font-medium text-ink-3">
               Administration
             </p>
           )}

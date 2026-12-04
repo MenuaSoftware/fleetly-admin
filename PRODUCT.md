@@ -27,9 +27,9 @@ Used from a browser, at a desk, not in the field. A dispatcher's day involves: a
 ## Capabilities and Constraints
 
 - This is a separate repo from the API (`fleetly`, a sibling folder — `../fleetly`) by deliberate decision: separate repos per deployable app (API / admin / mobile), not a monorepo. Product/architecture docs referenced below live there, not here.
-- Every domain object this panel touches already exists as a tested NestJS/Postgres API in `../fleetly`: driver, vehicle, trip (with a defined state machine — active → completed/force_closed, amendable after close), damage (report/accept/dismiss/repair), incidents (new_damage/breakdown, minimal — no lifecycle), documents (typed, expiring, with a signed-upload flow), badges/devices (issue, approve, revoke), retention policy, notifications. The panel is a client of this API, not a place that invents new backend behavior. The API is already deployed (Fly.io, Frankfurt) with separate staging/production environments.
+- Every domain object this panel touches already exists as a tested NestJS/Postgres API in `../fleetly`: driver, vehicle, trip (with a defined state machine — active → completed/force_closed, amendable after close), damage (report/accept/dismiss/repair), incidents (new_damage/breakdown, minimal — no lifecycle), documents (typed, expiring, with a signed-upload flow), badges/devices (issue, approve, revoke), retention policy, notifications. The panel is a client of this API, not a place that invents new backend behavior. The API is set up to run on Render (Frankfurt) next to a Supabase project in Frankfurt; see `../fleetly/docs/setup.md`. A staging environment comes first, a separate production one before a pilot.
 - Auth: staff (dispatcher/general_admin) authenticate via Supabase Auth's own hosted flow — this panel builds its own login form against Supabase's client SDK, not a custom backend login endpoint.
-- Staff provisioning has a known gap: no endpoint yet creates a `staff_user` row tied to a real Supabase Auth identity. This is likely the *first* real screen this panel needs (a general-admin-only "invite a dispatcher" flow), since right now that binding can only be done by hand via SQL.
+- Staff provisioning: a general admin invites dispatchers and admins from this panel (`/staff/invite`, backed by `POST /staff/invite`), which creates the `staff_user` row and binds it to a Supabase Auth identity. Only the very first general admin of an environment is linked by hand, once, with `../fleetly/scripts/link-first-admin.mjs`.
 - Stack (already decided, not this session's choice): Next.js (16, App Router), TypeScript, Tailwind, deployed on Vercel, talking to the NestJS API — never directly to the database.
 - Undecided: exact split of "primary areas" beyond the rough sketch (drivers, vehicles, trips, damage) in `../fleetly/docs/product-brief.md` §18 — build order and page inventory to be confirmed as we go, not fixed here.
 
@@ -53,7 +53,7 @@ Used from a browser, at a desk, not in the field. A dispatcher's day involves: a
 2. **Practical over decorative.** This is an Operate-mode surface: dense information, scanable tables, fast task completion. Not a marketing site, not a dashboard built to impress.
 3. **Every write is attributable and explainable.** The backend already logs who did what and why (audit events, amendment reasons); the panel should never hide or make optional a reason the backend requires.
 4. **Build against the real API contracts, not assumptions.** The backend is finished, tested, and deployed — its DTOs and response shapes are the actual interface, not a sketch to be renegotiated.
-5. **Small, real, working slices over broad scaffolding.** Given the "invite a dispatcher" gap is the actual current bottleneck, prefer shipping one true end-to-end flow (login → one real admin action) before fanning out to every listed area.
+5. **Small, real, working slices over broad scaffolding.** Prefer shipping one true end-to-end flow (login → one real admin action) before fanning out to every listed area.
 
 ## Accessibility & Inclusion
 

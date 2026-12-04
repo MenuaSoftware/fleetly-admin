@@ -100,7 +100,7 @@ export function RetentionPolicyManager({ policies: initial }: { policies: Retent
                       type="button"
                       onClick={() => handleSave(dataType)}
                       disabled={busyType === dataType}
-                      className="inline-flex min-h-8 items-center rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center rounded-full bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
                     >
                       Save
                     </button>
@@ -108,7 +108,7 @@ export function RetentionPolicyManager({ policies: initial }: { policies: Retent
                       type="button"
                       onClick={() => setEditingType(null)}
                       disabled={busyType === dataType}
-                      className="inline-flex min-h-8 items-center rounded-lg border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:bg-wash disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center rounded-full border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:bg-wash disabled:opacity-60"
                     >
                       Cancel
                     </button>
@@ -124,7 +124,7 @@ export function RetentionPolicyManager({ policies: initial }: { policies: Retent
                     <button
                       type="button"
                       onClick={() => startEdit(dataType)}
-                      className="shrink-0 inline-flex min-h-8 items-center rounded-lg border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-wash"
+                      className="shrink-0 inline-flex min-h-11 items-center rounded-full border border-line-2 px-2.5 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-wash"
                     >
                       {policy ? "Edit" : "Configure"}
                     </button>
@@ -144,14 +144,14 @@ export function RetentionPolicyManager({ policies: initial }: { policies: Retent
       <div className="rounded-2xl border border-line bg-paper p-4">
         <p className="mb-1 text-sm font-semibold text-ink">Run enforcement now</p>
         <p className="mb-3 text-xs text-ink-3">
-          No schedule is wired up yet — this runs one real pass immediately, deleting expired photos and
-          clearing expired location data. Safe to run repeatedly.
+          This already runs by itself every night. Use this button to run a pass right away: it deletes
+          expired photos and clears expired location data. Safe to run repeatedly.
         </p>
         <button
           type="button"
           onClick={handleEnforce}
           disabled={isEnforcing}
-          className="rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
         >
           {isEnforcing ? "Running…" : "Run enforcement"}
         </button>

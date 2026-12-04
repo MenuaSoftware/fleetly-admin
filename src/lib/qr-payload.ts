@@ -8,6 +8,7 @@ import QRCode from "qrcode";
  *
  *   fleetly:badge:<raw badge token>
  *   fleetly:vehicle:<vehicle uuid>
+ *   fleetly:scanner:<scanner uuid>
  *
  * Namespaced rather than bare so the app can tell a driver they've
  * scanned the wrong sticker instead of failing confusingly later.
@@ -22,6 +23,10 @@ export function badgeQrPayload(rawToken: string): string {
 
 export function vehicleQrPayload(vehicleId: string): string {
   return `fleetly:vehicle:${vehicleId}`;
+}
+
+export function scannerQrPayload(scannerId: string): string {
+  return `fleetly:scanner:${scannerId}`;
 }
 
 /**

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Plus, Users } from "lucide-react";
 import { apiFetch, getMe } from "@/lib/api";
-import { DriverSummary, SubcontractorSummary, TripSummary } from "@/lib/types";
+import { DriverSummary, SubcontractorSummary, TripStats } from "@/lib/types";
 import { PageHeader, PageShell } from "@/components/page-kit";
 import { DriversList, type DriverRow } from "@/components/drivers-list";
 
@@ -20,18 +20,13 @@ export default async function DriversPage() {
     // than a ?driverId= call per card. Cards carrying real figures are
     // what makes this screen a roster rather than a list of names; an
     // N+1 to achieve it would not be worth it.
-    apiFetch<TripSummary[]>("/trips").catch(() => [] as TripSummary[]),
+    // Totals per driver, counted by the API (fleetly#30), rather than
+    // downloading every trip to count them here.
+    apiFetch<TripStats[]>("/trips/stats?by=driver").catch(() => [] as TripStats[]),
   ]);
   const subcoName = new Map(subcontractors.map((s) => [s.id, s.name]));
 
-  const stats = new Map<string, { trips: number; km: number; last: string | null }>();
-  for (const t of trips) {
-    const s = stats.get(t.driverId) ?? { trips: 0, km: 0, last: null };
-    s.trips += 1;
-    s.km += t.distance ?? 0;
-    if (!s.last || new Date(t.startedAt) > new Date(s.last)) s.last = t.startedAt;
-    stats.set(t.driverId, s);
-  }
+  const stats = new Map(trips.map((t) => [t.id, { trips: t.trips, km: t.km, last: t.lastStartedAt as string | null }]));
 
   const rows: DriverRow[] = drivers.map((d) => ({
     ...d,
@@ -52,7 +47,7 @@ export default async function DriversPage() {
         actions={
           <Link
             href="/drivers/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink shadow-[0_2px_12px_-2px_rgb(var(--brand-glow)/0.5)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+            className="min-h-11 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink transition-transform hover:scale-[1.02] active:scale-[0.99]"
           >
             <Plus className="h-4 w-4" />
             New driver

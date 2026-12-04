@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Gauge, Route as RouteIcon } from "lucide-react";
 import type { TripSummary } from "@/lib/types";
+import { OdometerOverrideBadge } from "@/components/odometer-override-badge";
 import { EmptyState, LiveDot, StatusPill, type Tone } from "@/components/page-kit";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, springSnappy } from "@/lib/motion";
@@ -53,7 +54,7 @@ export function TripFilterTabs({ active }: { active: TripState }) {
               <motion.span
                 layoutId="trip-filter-pill"
                 transition={reduced ? { duration: 0 } : springSnappy}
-                className="absolute inset-0 rounded-full bg-brand shadow-[0_2px_10px_-2px_rgb(var(--brand-glow)/0.5)]"
+                className="absolute inset-0 rounded-full bg-brand"
               />
             )}
             <span className="relative">{STATE_LABEL[s]}</span>
@@ -70,7 +71,24 @@ export function TripFilterTabs({ active }: { active: TripState }) {
  * stacked cards below `md`, where a five-column table would either
  * overflow or shrink to unreadable.
  */
-export function TripsTable({ trips, filter }: { trips: TripSummary[]; filter: TripState }) {
+export function TripsTable({
+  trips,
+  filter,
+  openLongerThanHours = null,
+}: {
+  trips: TripSummary[];
+  filter: TripState;
+  openLongerThanHours?: number | null;
+}) {
+  if (trips.length === 0 && openLongerThanHours) {
+    return (
+      <EmptyState
+        icon={<RouteIcon className="h-5 w-5" />}
+        title={`No trip open longer than ${openLongerThanHours} h`}
+        description={`Every active trip started less than ${openLongerThanHours} hours ago.`}
+      />
+    );
+  }
   if (trips.length === 0) {
     return (
       <EmptyState
@@ -95,7 +113,7 @@ export function TripsTable({ trips, filter }: { trips: TripSummary[]; filter: Tr
               <th
                 key={h || i}
                 className={cn(
-                  "px-5 py-2.5 font-mono text-micro font-medium tracking-[0.12em] text-ink-3 uppercase",
+                  "px-5 py-2.5 text-micro font-medium text-ink-3",
                   h === "Distance" && "text-right",
                 )}
               >
@@ -130,7 +148,8 @@ export function TripsTable({ trips, filter }: { trips: TripSummary[]; filter: Tr
               </td>
               <td className="px-5 py-3 text-xs whitespace-nowrap text-ink-3">{formatWhen(t.startedAt)}</td>
               <td className="px-5 py-3 text-right">
-                <span className="font-mono text-xs text-ink-2">
+                <span className="inline-flex items-center justify-end gap-2 font-mono text-xs text-ink-2">
+                  {(t.startOdometerOverridden || t.endOdometerOverridden) && <OdometerOverrideBadge />}
                   {t.distance !== null ? `${t.distance.toLocaleString()} km` : "—"}
                 </span>
               </td>
@@ -179,6 +198,7 @@ export function TripsTable({ trips, filter }: { trips: TripSummary[]; filter: Tr
                       </span>
                     </>
                   )}
+                  {(t.startOdometerOverridden || t.endOdometerOverridden) && <OdometerOverrideBadge />}
                 </p>
               </div>
               <StatusPill tone={STATE_TONE[t.state]}>{STATE_LABEL[t.state]}</StatusPill>

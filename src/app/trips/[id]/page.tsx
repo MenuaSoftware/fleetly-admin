@@ -1,4 +1,6 @@
 import { Camera, CheckCircle2, Clock, Gauge, TriangleAlert, Truck } from "lucide-react";
+import { AuditHistory } from "@/components/audit-history";
+import { OdometerOverrideBadge } from "@/components/odometer-override-badge";
 import { apiFetch } from "@/lib/api";
 import { SubcontractorSummary, TripDetail } from "@/lib/types";
 import { DamageList } from "@/components/damage-list";
@@ -69,6 +71,9 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
           {trip.closureReasonCode && (
             <p className="text-xs text-ink-3">{trip.closureReasonCode.replaceAll("_", " ")}</p>
           )}
+          {trip.scannerLabel && (
+            <p className="text-xs text-ink-3 tabular-nums">Scanner {trip.scannerLabel}</p>
+          )}
         </div>
       </div>
 
@@ -80,7 +85,10 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
             Started
           </p>
           <p className="text-sm font-medium text-ink">{formatWhen(trip.startedAt)}</p>
-          <p className="mt-1 font-mono text-sm text-ink-2">{trip.startOdometer.toLocaleString()} km</p>
+          <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-sm text-ink-2">
+            {trip.startOdometer.toLocaleString()} km
+            {trip.startOdometerOverridden && <OdometerOverrideBadge which="start" />}
+          </p>
         </div>
         <div className="rounded-2xl border border-line bg-paper p-4 shadow-sm">
           <p className="mb-1 flex items-center gap-1.5 text-xs text-ink-3">
@@ -88,8 +96,9 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
             Ended
           </p>
           <p className="text-sm font-medium text-ink">{formatWhen(trip.endedAt)}</p>
-          <p className="mt-1 font-mono text-sm text-ink-2">
+          <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-sm text-ink-2">
             {trip.endOdometer !== null ? `${trip.endOdometer.toLocaleString()} km` : "—"}
+            {trip.endOdometerOverridden && <OdometerOverrideBadge which="end" />}
           </p>
         </div>
         {/* Only the *computed* distance earns the brand-filled treatment.
@@ -133,11 +142,15 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
           {trip.photos.length === 0 ? (
             <EmptyState
               icon={<Camera className="h-5 w-5" />}
-              title="No photos yet"
+              title={trip.state === "active" ? "No photos yet" : "No photos"}
               description={
                 trip.state === "active"
                   ? "The driver photographs the vehicle when they close the trip."
-                  : "Manually reconciled trips carry no photos or confirmations by design."
+                  : trip.origin === "manual_reconciliation"
+                    ? "Manually reconciled trips carry no photos or confirmations by design."
+                    : trip.state === "force_closed"
+                      ? "This trip was force-closed before the driver took the closing photos."
+                      : "No photos were kept for this trip, or they were removed under the retention policy."
               }
             />
           ) : (
@@ -200,6 +213,8 @@ export default async function TripDetailPage({ params }: { params: Promise<{ id:
         {trip.state !== "active" && <TripAmendmentManager trip={trip} />}
 
         {trip.state === "active" && <ForceCloseTripForm tripId={trip.id} />}
+
+        <AuditHistory entityType="trip" entityId={trip.id} />
       </div>
     </PageShell>
   );

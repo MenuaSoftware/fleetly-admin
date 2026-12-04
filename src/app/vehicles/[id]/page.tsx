@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { AuditHistory } from "@/components/audit-history";
+import { TransferVehicle } from "@/components/transfer-vehicle";
 import Link from "next/link";
 import { FileText, Gauge, QrCode, Route as RouteIcon, TriangleAlert } from "lucide-react";
 import { apiFetch, ApiError, getMe } from "@/lib/api";
@@ -22,6 +24,7 @@ import {
 } from "@/components/detail-kit";
 import { IncidentTimeline } from "@/components/incident-timeline";
 import { DamageList } from "@/components/damage-list";
+import { ReportDamageDialog } from "@/components/report-damage-dialog";
 import { VehicleStatusToggle } from "@/components/vehicle-status-toggle";
 
 const BODY_TYPE_LABEL: Record<VehicleSummary["bodyType"], string> = {
@@ -57,7 +60,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
     apiFetch<TripSummary[]>(`/trips?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DocumentSummary[]>(`/documents?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DamageSummary[]>(`/vehicles/${encodeURIComponent(id)}/damage`).catch(() => []),
-    apiFetch<IncidentSummary[]>("/incidents").catch(() => []),
+    apiFetch<IncidentSummary[]>(`/incidents?vehicleId=${encodeURIComponent(id)}`).catch(() => []),
     isGeneralAdmin
       ? apiFetch<SubcontractorSummary[]>("/subcontractors").catch(() => [])
       : Promise.resolve([]),
@@ -98,7 +101,14 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
             </StatusPill>
           ) : undefined
         }
-        actions={<VehicleStatusToggle vehicleId={vehicle.id} status={vehicle.status} />}
+        actions={
+          <>
+            <VehicleStatusToggle vehicleId={vehicle.id} status={vehicle.status} />
+            {isGeneralAdmin && (
+              <TransferVehicle vehicleId={vehicle.id} currentSubcoId={vehicle.subcoId} subcontractors={subcontractors} />
+            )}
+          </>
+        }
       />
 
       <DetailStats
@@ -129,6 +139,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
               : `${damage.length} recorded · ${openDamage.length} still open`
           }
           icon={<TriangleAlert className="h-4 w-4" />}
+          actions={<ReportDamageDialog vehicleId={vehicle.id} plate={vehicle.plate} />}
           flush
         >
           {damage.length === 0 ? (
@@ -182,7 +193,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           actions={
             <Link
               href="/documents"
-              className="inline-flex min-h-8 items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               Manage
             </Link>
@@ -200,7 +211,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
         >
           {itsIncidents.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="font-display text-sm font-semibold text-ink">Nothing reported</p>
+              <p className="font-display font-medium text-sm text-ink">Nothing reported</p>
               <p className="mt-1 text-sm text-ink-3">
                 No breakdown or new damage has been reported against this vehicle.
               </p>
@@ -209,6 +220,8 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
             <IncidentTimeline incidents={itsIncidents} />
           )}
         </SectionCard>
+
+        <AuditHistory entityType="vehicle" entityId={vehicle.id} />
       </div>
     </PageShell>
   );

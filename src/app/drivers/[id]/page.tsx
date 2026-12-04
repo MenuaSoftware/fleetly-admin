@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { AuditHistory } from "@/components/audit-history";
+import { EraseDriver } from "@/components/erase-driver";
 import Link from "next/link";
 import {
   FileText,
@@ -27,6 +29,7 @@ import { IncidentTimeline } from "@/components/incident-timeline";
 import { DriverStatusToggle } from "@/components/driver-status-toggle";
 import { IssueBadgeButton } from "@/components/issue-badge-button";
 import { RevokeDeviceButton } from "@/components/revoke-device-button";
+import { EditDriverName, RevokeBadgeButton } from "@/components/driver-badge-and-name";
 
 /**
  * One driver, everything about them. Until now a driver existed only as
@@ -62,7 +65,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
   const [trips, documents, incidents, subcontractors] = await Promise.all([
     apiFetch<TripSummary[]>(`/trips?driverId=${encodeURIComponent(id)}`).catch(() => []),
     apiFetch<DocumentSummary[]>(`/documents?driverId=${encodeURIComponent(id)}`).catch(() => []),
-    apiFetch<IncidentSummary[]>("/incidents").catch(() => []),
+    apiFetch<IncidentSummary[]>(`/incidents?driverId=${encodeURIComponent(id)}`).catch(() => []),
     isGeneralAdmin
       ? apiFetch<SubcontractorSummary[]>("/subcontractors").catch(() => [])
       : Promise.resolve([]),
@@ -98,11 +101,14 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
         actions={
           <>
             <DriverStatusToggle driverId={driver.id} status={driver.status} />
+            {isGeneralAdmin && <EraseDriver driverId={driver.id} name={name} />}
             {driver.approvedDeviceId ? (
               <RevokeDeviceButton deviceId={driver.approvedDeviceId} />
             ) : (
               <IssueBadgeButton driverId={driver.id} />
             )}
+            <RevokeBadgeButton driverId={driver.id} />
+            <EditDriverName driverId={driver.id} firstName={driver.firstName} lastName={driver.lastName} />
           </>
         }
       />
@@ -155,7 +161,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
           actions={
             <Link
               href="/documents"
-              className="inline-flex min-h-8 items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+              className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
             >
               Manage
             </Link>
@@ -173,7 +179,7 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
         >
           {theirIncidents.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="font-display text-sm font-semibold text-ink">Nothing reported</p>
+              <p className="font-display font-medium text-sm text-ink">Nothing reported</p>
               <p className="mt-1 text-sm text-ink-3">
                 This driver has not reported a breakdown or new damage.
               </p>
@@ -200,6 +206,8 @@ export default async function DriverDetailPage({ params }: { params: Promise<{ i
             </p>
           )}
         </SectionCard>
+
+        <AuditHistory entityType="driver" entityId={driver.id} />
       </div>
     </PageShell>
   );

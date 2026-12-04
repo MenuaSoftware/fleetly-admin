@@ -79,7 +79,7 @@ export function DriversList({
           action={
             <Link
               href="/drivers/new"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink"
             >
               <Plus className="h-4 w-4" />
               New driver

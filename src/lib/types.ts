@@ -36,6 +36,13 @@ export interface VehicleSummary {
   subcoId: string;
 }
 
+export interface ScannerSummary {
+  id: string;
+  label: string;
+  status: "active" | "retired";
+  subcoId: string;
+}
+
 export interface PendingDeviceSummary {
   id: string;
   driverId: string;
@@ -54,10 +61,24 @@ export interface TripSummary {
   vehiclePlate: string | null;
   startOdometer: number;
   endOdometer: number | null;
+  /** The driver confirmed the reading past the app's warning (fleetly#19). Optional for an older API. */
+  startOdometerOverridden?: boolean;
+  endOdometerOverridden?: boolean;
   distance: number | null;
   startedAt: string;
   endedAt: string | null;
   closureReasonCode: string | null;
+  /** Present once the API has scanners (fleetly#17); null when none was taken. */
+  scannerId?: string | null;
+  scannerLabel?: string | null;
+}
+
+/** GET /trips/stats?by=vehicle|driver (fleetly#30): totals computed by the API. */
+export interface TripStats {
+  id: string;
+  trips: number;
+  km: number;
+  lastStartedAt: string;
 }
 
 export interface TripConfirmationSummary {
@@ -101,6 +122,26 @@ export interface DamageSummary {
   reportedByRole: string;
   reportedByUserId: string;
   reportedAt: string;
+}
+
+/** GET /damage and /damage/:id: the inbox row, everything a decision needs (fleetly#25). */
+export interface DamageInboxItem {
+  id: string;
+  vehicleId: string;
+  vehiclePlate: string | null;
+  tripId: string | null;
+  status: "reported" | "accepted" | "dismissed" | "repaired";
+  view: string;
+  positionX: number;
+  positionY: number;
+  reportedPhase: string | null;
+  reportedAt: string;
+  reportedByRole: string;
+  reporterName: string | null;
+  reporterSubcoName: string | null;
+  note: string | null;
+  confirmedPhotoCount: number;
+  canManage: boolean;
 }
 
 export interface TripShareSummary {
