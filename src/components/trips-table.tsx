@@ -70,7 +70,24 @@ export function TripFilterTabs({ active }: { active: TripState }) {
  * stacked cards below `md`, where a five-column table would either
  * overflow or shrink to unreadable.
  */
-export function TripsTable({ trips, filter }: { trips: TripSummary[]; filter: TripState }) {
+export function TripsTable({
+  trips,
+  filter,
+  openLongerThanHours = null,
+}: {
+  trips: TripSummary[];
+  filter: TripState;
+  openLongerThanHours?: number | null;
+}) {
+  if (trips.length === 0 && openLongerThanHours) {
+    return (
+      <EmptyState
+        icon={<RouteIcon className="h-5 w-5" />}
+        title={`No trip open longer than ${openLongerThanHours} h`}
+        description={`Every active trip started less than ${openLongerThanHours} hours ago.`}
+      />
+    );
+  }
   if (trips.length === 0) {
     return (
       <EmptyState
